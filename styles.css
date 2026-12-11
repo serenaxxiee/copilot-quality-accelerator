@@ -1937,3 +1937,51 @@ html:not(.js) .showcase__tabs { display: none; }
 @media (max-width: 720px) { .q-data li { text-align: left; align-items: flex-start; } .q-data li::before { flex: none; margin-top: .3em; } .x-facts__list > div, .x-facts__list > div:first-child, .x-facts__list > div:nth-child(3) { grid-template-columns: 5rem minmax(0, 1fr); } }
 .x-cta::before { opacity: .45; }
 .site-footer__legal { max-width: 70ch; text-wrap: pretty; }
+
+/* ---------- figure-8: two loops, one eval set, with lights running the loops ---------- */
+.q-loops { display: block; }
+.q-cards { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, .62fr) minmax(0, 1fr); align-items: center; }
+.q8 { display: none; }
+.q8-heads { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: 0 0 .5rem; }
+.q8-head { margin: 0; text-align: center; font-size: 1.15rem; color: var(--ink); font-weight: 600; }
+.q8-head b { display: block; font-size: .9rem; color: var(--brand); }
+.q8-head--prod b { color: var(--good); }
+.q8-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.q8-track { fill: none; stroke-width: 16; stroke-opacity: .22; }
+.q8-track--hot { stroke-opacity: .5; }
+.q8-t { fill: #fff; font: 600 19px/1 var(--font-display); text-anchor: middle; dominant-baseline: middle; }
+.q8-sub { fill: var(--text-muted); font: 400 14px/1 var(--font); text-anchor: middle; dominant-baseline: middle; }
+.q8-core { fill: #fff; font: 600 26px/1 var(--font-display); text-anchor: middle; dominant-baseline: middle; letter-spacing: -.01em; }
+@media (min-width: 900px) {
+  .q8 { display: block; }
+  .q-cards { display: none; }
+}
+@media (max-width: 1040px) and (min-width: 900px) { .q-loops { border-radius: 16px 16px 0 0; border-bottom: 0; } }
+@media (max-width: 899px) {
+  .q-cards { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 899px) and (min-width: 761px) {
+  .q-cards { grid-template-columns: minmax(0, 1fr) 160px minmax(0, 1fr); }
+}
+/* keep the card version in the accessibility tree while the figure-8 shows */
+@media (min-width: 900px) {
+  .q-cards { display: block; position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+
+
+/* ---------- findings -> tests pipeline ---------- */
+.v-pipe { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; align-self: center; }
+.v-pipe li { position: relative; display: flex; flex-direction: column; align-items: center; gap: .55rem; text-align: center; }
+.v-pipe svg { position: relative; z-index: 1; width: 56px; height: 56px; padding: 15px; border-radius: 50%; color: #ffa3ab; background: radial-gradient(circle, rgba(241,112,123,.28), rgba(241,112,123,.08)); border: 1px solid rgba(241,112,123,.5); box-shadow: 0 0 22px rgba(241,112,123,.25); }
+.v-pipe li:not(:last-child)::before { content: ""; position: absolute; top: 27px; left: calc(50% + 30px); width: calc(100% - 60px + 1rem); height: 2px; background: linear-gradient(90deg, rgba(241,112,123,.6), rgba(241,112,123,.15)); }
+.v-pipe li:not(:last-child)::after { content: ""; position: absolute; top: 24px; left: calc(50% + 30px); width: 8px; height: 8px; border-radius: 50%; background: #fff; box-shadow: 0 0 10px 3px #ff8a94; animation: v-run 2.4s linear infinite; }
+.v-pipe li:nth-child(2)::after { animation-delay: .8s; }
+.v-pipe li:nth-child(3)::after { animation-delay: 1.6s; }
+@keyframes v-run { 0% { left: calc(50% + 30px); opacity: 0; } 12%, 85% { opacity: 1; } 100% { left: calc(150% - 38px + 1rem); opacity: 0; } }
+.v-pipe__end svg { color: #0b0b0c; background: var(--good); border-color: var(--good); box-shadow: 0 0 28px rgba(108,203,95,.55); }
+.v-pipe b { font-size: .9rem; color: var(--ink); font-weight: 600; }
+
+.v-pipe svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.x-tile { position: relative; overflow: hidden; }
+@media (max-width: 720px) { .v-pipe { grid-template-columns: 1fr 1fr; row-gap: 1.4rem; } .v-pipe li:nth-child(2)::before, .v-pipe li:nth-child(2)::after { display: none; } }
+@media (prefers-reduced-motion: reduce) { .v-pipe li::after { animation: none; display: none; } }
