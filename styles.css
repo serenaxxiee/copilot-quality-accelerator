@@ -1986,3 +1986,12 @@ html:not(.js) .showcase__tabs { display: none; }
 @media (max-width: 720px) { .v-pipe { grid-template-columns: 1fr 1fr; row-gap: 1.4rem; } .v-pipe li:nth-child(2)::before, .v-pipe li:nth-child(2)::after { display: none; } }
 @media (prefers-reduced-motion: reduce) { .v-pipe li::after { animation: none; display: none; } }
 .q-tile--full { grid-column: 1 / -1; }
+
+/* ---------- tool catalog ---------- */
+.t-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
+.t-card { display: flex; flex-direction: column; }
+.t-card__top { display: flex; justify-content: space-between; align-items: center; gap: .75rem; margin-bottom: .5rem; }
+.t-card__top .x-card__kicker { margin: 0; }
+.t-card__title { font-size: 1.35rem; letter-spacing: -.015em; margin: 0 0 .5rem; }
+.t-card__more { margin-top: auto; padding-top: .5rem; }
+.t-live { color: var(--good); border-color: rgba(108,203,95,.45); background: rgba(108,203,95,.1); }
