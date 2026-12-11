@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ — Agent Review Program</title>
+<meta name="description" content="Common questions about the Agent Review Program and Agent Review Center, and the error messages you might see when you set it up, with how to fix them.">
+<meta name="color-scheme" content="dark">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="Agent Review Program FAQ">
+<meta property="og:description" content="Common questions about the Agent Review Program and Agent Review Center, and the error messages you might see when you set it up, with how to fix them.">
+<meta property="og:url" content="https://microsoft.github.io/AI-Solution-Review/faq.html">
+<meta property="og:image" content="https://microsoft.github.io/AI-Solution-Review/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Agent Review Center logo">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://microsoft.github.io/AI-Solution-Review/faq.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 36 36%27%3E%3Cpath d=%27M18 6a12 12 0 0 1 0 24%27 fill=%27none%27 stroke=%27%232899f5%27 stroke-width=%275%27/%3E%3Cpath d=%27M18 30a12 12 0 0 1 0-24%27 fill=%27none%27 stroke=%27%236ccb5f%27 stroke-width=%275%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="page--reference">
+
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="./">
+      <!-- alt is empty because the wordmark beside it already names the link -->
+      <svg class="brand__mark q-mark" viewBox="0 0 36 36" width="36" height="36" aria-hidden="true" focusable="false"><circle cx="18" cy="18" r="12" fill="none" stroke="#2899f5" stroke-width="5" stroke-dasharray="37.7 37.7" transform="rotate(-90 18 18)"/><circle cx="18" cy="18" r="12" fill="none" stroke="#6ccb5f" stroke-width="5" stroke-dasharray="37.7 37.7" stroke-dashoffset="37.7" transform="rotate(-90 18 18)"/></svg>
+      <span class="brand__text">Copilot Quality Accelerator</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Site">
+      <ul class="site-nav__list">
+        <li class="site-nav__item site-nav__item--home"><a class="site-nav__link" href="./">Overview</a></li>
+        <li class="site-nav__item"><a class="site-nav__link" href="install.html">Install</a></li>
+        <li class="site-nav__item"><a class="site-nav__link" href="faq.html" aria-current="page">FAQ</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--primary btn--sm site-header__cta" href="./#nominate">Nominate an agent</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="pagehead">
+    <div class="wrap wrap--narrow">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="./">Agent Review Program</a></li>
+          <li aria-current="page">FAQ</li>
+        </ol>
+      </nav>
+      <h1 class="pagehead__title">Frequently asked questions</h1>
+      <p class="pagehead__lede">
+        Common questions about the Agent Review Program and Agent Review Center, and the error messages
+        people run into most often when they set it up, with how to fix them.
+      </p>
+      <p class="pagehead__body">
+        Select a question to see the answer. To find an error, select <strong>Expand all</strong>, then
+        search the page (Ctrl+F) for the error code or the exact wording on your screen. Setting up for
+        the first time? Start with the <a href="install.html">installation guide</a>.
+      </p>
+      <nav class="faq-toc" aria-label="FAQ sections">
+        <ul>
+          <li><a href="#faq-program-h">About the program</a></li>
+          <li><a href="#faq-about-h">About Agent Review Center</a></li>
+          <li><a href="#faq-install-h">Installing Agent Review Center</a></li>
+          <li><a href="#faq-transcripts-h">Transcripts and runtime analysis</a></li>
+          <li><a href="#faq-results-h">Running reviews and reading results</a></li>
+          <li><a href="#faq-updates-h">Updates and removal</a></li>
+        </ul>
+      </nav>
+      <div class="faq-tools" hidden>
+        <button type="button" class="btn btn--ghost btn--sm" data-faq-toggle="open">Expand all</button>
+        <button type="button" class="btn btn--ghost btn--sm" data-faq-toggle="close">Collapse all</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ FAQ ENTRIES ============================
+       One <details class="faq"> per question, collapsed by default. Give each
+       a stable id so it can be linked to directly (faq.html#<id> opens it).
+       Never rename or remove an id: other pages and outside links use them.
+       This page is public: replace tenant-specific values in quoted error
+       messages (policy names, IDs, timestamps) with placeholders.
+       ===================================================================== -->
+
+  <!-- ===================== ABOUT THE PROGRAM ===================== -->
+  <section class="section faq-group" aria-labelledby="faq-program-h">
+    <div class="wrap wrap--narrow">
+      <h2 class="section__title" id="faq-program-h">About the program</h2>
+
+      <details class="faq" id="program-vs-center">
+        <summary class="faq__question">What is the difference between the Agent Review Program and Agent Review Center?</summary>
+        <div class="faq__answer">
+          <p>The <strong>Agent Review Program</strong> is the expert-guided service: Microsoft experts work with you to review your agent, walk through the findings, and validate your fixes. <strong>Agent Review Center</strong> is the tool behind it. It runs in your own environment, and it stays there after the engagement so you can review your agents again whenever you want.</p>
+          <p>See <a href="./#program-and-center">The program and the tool</a>.</p>
+        </div>
+      </details>
+
+      <details class="faq" id="program-fit">
+        <summary class="faq__question">Is my agent a good fit for the program, even with little traffic?</summary>
+        <div class="faq__answer">
+          <p>The program suits an agent in <strong>testing, pilot, or production</strong> that has a meaningful user base and enough real conversations for the findings to tell you something.</p>
+          <p id="little-traffic">An agent with little or no traffic can still have its configuration and orchestration reviewed, but the runtime analysis will have little to work with. Turn on transcript recording now, so conversations build up before the review.</p>
+          <p>Not sure? Ask your Microsoft contact, who scopes it with you before Session&nbsp;1.</p>
+        </div>
+      </details>
+
+      <details class="faq" id="program-time">
+        <summary class="faq__question">How long does the program take, and how much of my time does it need?</summary>
+        <div class="faq__answer">
+          <p>Three sessions across four weeks: a 1-hour session in week 1, then 1&ndash;2 hour sessions in weeks 2 and 4. You make the agreed fixes in week 3. Plan for one named owner with about <strong>3&ndash;6 hours</strong> across the sessions. See <a href="./#how-it-runs">How the program runs</a>.</p>
+        </div>
+      </details>
+
+      <details class="faq" id="how-to-join">
+        <summary class="faq__question">How do I join the program?</summary>
+        <div class="faq__answer">
+          <p>Use the <a href="./#nominate">nomination options</a> on the overview page, or ask the Microsoft team you already work with about the Agent Review Program. Your Microsoft contact scopes it with you before anything starts.</p>
+        </div>
+      </details>
+
+      <details class="faq" id="contact-team">
+        <summary class="faq__question">How do I contact the Agent Review Program team?</summary>
+        <div class="faq__answer">
+          <p>Email the team at <a href="mailto:serenaxie@microsoft.com?subject=Agent%20Review%20Program%20question">serenaxie@microsoft.com</a>. Don&rsquo;t include transcripts or other sensitive data. During an engagement, you can also go through your Microsoft contact.</p>
+        </div>
+      </details>
+
+      <details class="faq" id="prepare-session-1">
+        <summary class="faq__question">Who should join Session 1, and how do I prepare?</summary>
+        <div class="faq__answer">
+          <p><strong>Who:</strong> the agent&rsquo;s owner, the person who will work on the agent. Session&nbsp;1 includes setting up Agent Review Center, so also have someone available who can change environment settings and assign roles: a Power Platform admin, an environment admin, or a System Administrator.</p>
+          <p><strong>Before the session:</strong></p>
+          <ul class="bullets">
+            <li>Turn on transcript recording in the agent&rsquo;s environment as early as you can. It is not retroactive.</li>
+            <li>Ask your admin to work through steps 1 to 3 of the <a href="install.html">installation guide</a>: environment settings, and data policies that allow the three connectors.</li>
+            <li>Be ready to talk about the agent&rsquo;s use case, target users, and deployment stage, what success looks like, and your top concerns.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="faq" id="what-you-keep">
+        <summary class="faq__question">What do I keep after the program?</summary>
+        <div class="faq__answer">
+          <p>Agent Review Center stays installed in your environment, with your reviews and their snapshots, so you can review your agents again whenever you need to. You can also download any result as a PDF or JSON report.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===================== ABOUT AGENT REVIEW CENTER ===================== -->
+  <section class="section section--alt faq-group" aria-labelledby="faq-about-h">
+    <div class="wrap wrap--narrow">
+      <h2 class="section__title" id="faq-about-h">About Agent Review Center</h2>
+
+      <details class="faq" id="what-can-it-review">
+        <summary class="faq__question">What can Agent Review Center review?</summary>
+        <div class="faq__answer">
+          <p><strong>Copilot Studio agents</strong> in your environment, and <strong>declarative agents</strong> and <strong>skills</strong> uploaded as files (<code>.zip</code>, <code>.md</code>, <code>.yaml</code>, <code>.yml</code>, or <code>.json</code>).</p>
+          <p>Runtime analysis from conversation transcripts is available for Copilot Studio agents in the environment where Agent Review Center runs. Declarative agents and skills are reviewed from their files, so live connected agents can&rsquo;t be looked up.</p>
+        </div>
+      </details>
+
+      <details class="faq" id="whats-included">
+        <summary class="faq__question">What&rsquo;s in Agent Review Center?</summary>
+        <div class="faq__answer">
+          <ul class="bullets">
+            <li><strong>Scorecard:</strong> a grade and a score rolled up across the agents you review, with a tab for each agent.</li>
+            <li><strong>Findings:</strong> filter by component and status. Mark a rule as a manual pass when it doesn&rsquo;t apply to your agent.</li>
+            <li><strong>Architecture map:</strong> how instructions, skills, tools, and knowledge connect, with a keyboard-accessible list view.</li>
+            <li><strong>Runtime views:</strong> Errors, Latency, and Knowledge, from your own conversation transcripts.</li>
+            <li><strong>Agent Debugger:</strong> step through one conversation: the steps the agent took, tool calls, a performance timeline, and estimated Copilot Credits.</li>
+            <li><strong>Snapshots and progress:</strong> every run is kept unchanged, so you can compare results over time.</li>
+            <li><strong>Share results:</strong> download a result as a PDF or JSON report.</li>
+            <li><strong>Readiness checklist:</strong> checks that the environment is set up, and <strong>Copy admin link</strong> sends your admin straight to the setting to change.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="faq" id="how-scoring-works">
+        <summary class="faq__question">How is the score worked out?</summary>
+        <div class="faq__answer">
+          <p>Each review gives a letter grade and a score out of 100. When a review covers several agents, the rolled-up score combines them, and each agent has its own tab with its own score.</p>
+          <p>The review summary shows the score and weight of each area that was checked. If the AI-assisted checks don&rsquo;t run, their weight is spread across the rest and the score is marked as partial.</p>
+        </div>
+      </details>
+
+      <details class="faq" id="findings-always-right">
+        <summary class="faq__question">Can I trust the AI-generated findings?</summary>
+        <div class="faq__answer">
+          <p>Findings labeled <strong>AI generated</strong> come from the AI-assisted checks, and AI-generated content may be incorrect. Each finding shows its evidence and references so you can check it before you act.</p>
+          <p>If a rule doesn&rsquo;t apply to your agent, select <strong>Mark as manual pass</strong> from the menu beside it. <strong>Restore the review&rsquo;s verdict</strong> undoes it.</p>
+        </div>
+      </details>
+
+      <details class="faq" id="agent-kit">
+        <summary class="faq__question">Is Agent Review Center the same as the Agent Review Tool in the Copilot Agent Kit?</summary>
+        <div class="faq__answer">
+          <p>No. The Copilot Agent Kit includes an earlier tool called the Agent Review Tool. Agent Review Center is distributed separately, as its own managed solution. If the kit is already installed in the environment you plan to use, check with your Microsoft contact before you import Agent Review Center.</p>
+        </div>
+      </details>
+
+      <details class="faq" id="data-leave-tenant">
+        <summary class="faq__question">Where is my data stored?</summary>
+        <div class="faq__answer">
+          <p>Agent Review Center is installed in, and runs in, a Power Platform environment in your own tenant, against your own agents. Reviews and results are stored in Dataverse tables in that environment. Results are yours: sharing them outside your team is your decision.</p>
+          <p>For detailed data-handling questions, ask your Microsoft contact.</p>
+        </div>
+      </details>
+
+      <details class="faq" id="telemetry">
+        <summary class="faq__question">Does it collect telemetry?</summary>
+        <div class="faq__answer">
+          <p>The solution includes a cloud flow, <strong>Global | LogFeatureTelemetry I ARC</strong>, that the app calls when you use a feature, for example creating or re-running a review. The flow contains no connectors. For detailed data-handling questions, ask your Microsoft contact.</p>
+        </div>
+      </details>
+
+      <details class="faq" id="secrets-in-files">
+        <summary class="faq__question">What happens if my files contain a secret?</summary>
+        <div class="faq__answer">
+          <p>If something in an uploaded file looks like a credential, it is withheld from the AI-assisted checks and reported as a finding. Remove the secret from the files, and review again.</p>
+        </div>
+      </details>
+
+      <details class="faq" id="cost">
+        <summary class="faq__question">Does running a review use Copilot Credits?</summary>
+        <div class="faq__answer">
+          <p>Yes. Running a review consumes Copilot Credits, which must be allocated to the environment where Agent Review Center runs. Each user also needs the licenses listed in <a href="./#what-you-need">What you need to bring</a>.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===================== INSTALLING AGENT REVIEW CENTER ===================== -->
+  <section class="section faq-group" aria-labelledby="faq-install-h">
+    <div class="wrap wrap--narrow">
+      <h2 class="section__title" id="faq-install-h">Installing Agent Review Center</h2>
+
+      <details class="faq" id="who-needs-to-be-involved">
+        <summary class="faq__question">Who needs to be involved in setup?</summary>
+        <div class="faq__answer">
+          <p>A Power Platform admin for licensing, credits, data policies, and environment settings; a System Administrator in the environment to import the solution; the agent owner, to share the agent; and the reviewers themselves. See <a href="install.html#roles">who&rsquo;s who</a> and <a href="install.html#verify">verify the installation</a> in the installation guide.</p>
+        </div>
+      </details>
+
+      <details class="faq" id="which-connectors">
+        <summary class="faq__question">Which connectors must our data policies allow?</summary>
+        <div class="faq__answer">
+          <p>Three, together in the same group: <strong>Microsoft Dataverse</strong>, <strong>Agents</strong>, and <strong>Power Automate Management</strong>. The setup app uses Power Automate Management, and the import fails if it is blocked.</p>
+          <p>If your environment uses advanced connector policies, add all three to the allowed list. See <a href="install.html#data-policies">Data policies and connectors</a> in the installation guide.</p>
+        </div>
+      </details>
+
+      <details class="faq" id="acp-dlp-blocked-connector">
+        <summary class="faq__question">
+          <span class="faq__tag">Error</span> Import fails with <code>AcpDlpPolicyEvaluation</code>: the <code>shared_flowmanagement</code> connector is blocked
+        </summary>
+        <div class="faq__answer">
+          <p class="faq__label">What you see</p>
+          <p>The solution import stops with an error like this one. Your message shows your own policy name, IDs, and timestamps.</p>
+          <pre class="error-message"><code>Solution "Agent Review Center" failed to import: CanvasApp import: FAILURE: Code: AcpDlpPolicyEvaluation Message: The app 'cat_copilotagentkitinstaller_81f96' cannot be saved because one or more connectors it uses 'shared_flowmanagement' are blocked by Advanced Connector Policy (ACP) or Data Policies (DLP) for this environment. Please contact your environment administrator '' to update the policies '&lt;policy name&gt;' to allow the connectors used by this app. Link for the policy wiki ''. Violation details: [PolicyId: &lt;policy ID&gt;, PolicyDisplayName: &lt;policy name&gt;, PolicyType: DLP, PolicySource: , PolicyLastModified: &lt;timestamp&gt;, ViolationType: BlockedConnector, Parameters: [shared_flowmanagement]]. Client Request Id: &lt;request ID&gt;.</code></pre>
+
+          <p class="faq__label">How to fix it</p>
+          <ol class="steps--numbered">
+            <li class="steps__item">
+              <p>In the Power Platform admin center, go to <strong>Security &rarr; Data and privacy &rarr; Data policies</strong>. On older layouts, it's <strong>Policies &rarr; Data policies</strong>.</p>
+            </li>
+            <li class="steps__item">
+              <p>Open the policy named in the error message (the <code>PolicyDisplayName</code> value).</p>
+            </li>
+            <li class="steps__item">
+              <p>On the <strong>Prebuilt connectors</strong> step, find <strong>Power Automate Management</strong> and move it from <strong>Blocked</strong> to <strong>Business</strong>. It needs to be in the same group as <strong>Microsoft Dataverse</strong> and <strong>Agents (preview)</strong>.</p>
+            </li>
+            <li class="steps__item">
+              <p>Check that those two are also in <strong>Business</strong>. Otherwise, the next attempt will fail with a <code>BusinessAndNonBusinessConnector</code> violation instead.</p>
+            </li>
+            <li class="steps__item">
+              <p>Save the policy, wait a few minutes for it to take effect, then retry the import.</p>
+            </li>
+          </ol>
+
+          <p class="learn-more">
+            Learn more:
+            <a href="https://learn.microsoft.com/en-us/power-platform/admin/wp-data-loss-prevention">Data policies</a> &middot;
+            <a href="install.html#data-policies">Data policies and connectors</a> in the installation guide
+          </p>
+        </div>
+      </details>
+
+      <details class="faq" id="acp-agents-connector-blocked">
+        <summary class="faq__question"><span class="faq__tag">Error</span> Import fails with <code>AcpDlpPolicyEvaluation</code>: an advanced connector policy blocks a connector</summary>
+        <div class="faq__answer">
+          <p class="faq__label">What you see</p>
+          <p>The import stops with an <code>AcpDlpPolicyEvaluation</code> error, like the one in the previous question. This time the violation names an <strong>Advanced Connector Policy (ACP)</strong>, and the blocked connector can be a different one, such as <code>shared_agentnode</code>, the <strong>Agents</strong> connector.</p>
+
+          <p class="faq__label">Why it happens</p>
+          <p>Advanced connector policies block every connector that isn&rsquo;t explicitly allowed, including new ones.</p>
+
+          <p class="faq__label">How to fix it</p>
+          <ol class="steps--numbered">
+            <li class="steps__item">
+              <p>Find where the policy is set. An environment has at most one advanced connector policy: set on the environment itself, or inherited from its environment group.</p>
+            </li>
+            <li class="steps__item">
+              <p><strong>For a single environment:</strong> in the Power Platform admin center, select <strong>Security &gt; Data and privacy &gt; Advanced connector policies</strong>. <strong>For an environment group:</strong> select <strong>Manage &gt; Environment groups</strong>, open the group, and select <strong>Rules &gt; Advanced connector policies</strong>.</p>
+            </li>
+            <li class="steps__item">
+              <p>Add all three connectors the solution needs: <strong>Microsoft Dataverse</strong>, <strong>Agents</strong>, and <strong>Power Automate Management</strong>. Then select <strong>Save</strong>. For an environment group, also select <strong>Publish rules</strong>.</p>
+            </li>
+            <li class="steps__item">
+              <p>Wait a few minutes, then retry the import.</p>
+            </li>
+          </ol>
+
+          <p class="learn-more">
+            Learn more:
+            <a href="https://learn.microsoft.com/en-us/power-platform/admin/advanced-connector-policies">Advanced connector policies</a>
+          </p>
+        </div>
+      </details>
+
+      <details class="faq" id="cannot-edit-policy">
+        <summary class="faq__question">I can&rsquo;t edit the data policy named in the error</summary>
+        <div class="faq__answer">
+          <p>Environment admins can&rsquo;t edit tenant-level policies. Ask a Power Platform admin to make the change, and send them <a href="install.html#data-policies">Data policies and connectors</a> from the installation guide.</p>
+          <p class="learn-more">
+            Learn more:
+            <a href="https://learn.microsoft.com/en-us/power-platform/admin/prevent-data-loss">Manage data policies</a>
+          </p>
+        </div>
+      </details>
+
+      <details class="faq" id="import-fails-apps-missing">
+        <summary class="faq__question">The installation fails, or the apps are missing afterward</summary>
+        <div class="faq__answer">
+          <p>The environment is not ready for code apps, or the solution import did not complete.</p>
+          <p>Confirm that <strong>Enable code apps</strong> is on in the environment, and that you are a <strong>System Administrator</strong> there. See <a href="install.html#configure-environments">Configure the environments</a> in the installation guide. Also check that your data policies allow the <a href="#which-connectors">three connectors</a>.</p>
+          <p>In Power Apps, select the same environment and retry <strong>Solutions &gt; Import solution</strong> with the <a href="install.html#download">managed solution ZIP</a>.</p>
+        </div>
+      </details>
+
+      <details class="faq" id="marketplace-install">
+        <summary class="faq__question">Where do I get Agent Review Center?</summary>
+        <div class="faq__answer">
+          <p id="zip-became-folder">Download the <a href="install.html#download">managed solution ZIP</a> and import it in Power Apps. Do not extract it. If your browser unzips it automatically, download it again with automatic unzipping turned off. After import, open <strong>Agent Review Center</strong> directly.</p>
+        </div>
+      </details>
+
+      <details class="faq" id="setup-could-not-complete">
+        <summary class="faq__question"><span class="faq__tag">Error</span> The setup app says <q>Setup could not complete</q></summary>
+        <div class="faq__answer">
+          <p>You do not need to run <strong>Copilot Agent Kit Installer</strong> before using Agent Review Center. After importing the solution, <a href="install.html#setup-app">open Agent Review Center directly</a>.</p>
+          <p>Use its readiness checklist to check connections and enable required flows. If a check remains blocked, ask the solution owner or a System Administrator for help.</p>
+        </div>
+      </details>
+
+      <details class="faq" id="connection-references-need-connection">
+        <summary class="faq__question"><span class="faq__tag">Error</span> <q>&hellip;connection references still need a connection.</q></summary>
+        <div class="faq__answer">
+          <p>A connection reference in the solution has no connection.</p>
+          <p>Open Agent Review Center and select the connection in its readiness checklist. See <a href="install.html#setup-app">Open Agent Review Center</a> in the installation guide.</p>
+        </div>
+      </details>
+
+      <details class="faq" id="required-flows-off">
+        <summary class="faq__question"><span class="faq__tag">Error</span> <q>&hellip;required flows are off. Map every connection first.</q></summary>
+        <div class="faq__answer">
+          <p>The <strong>Review Agent Components</strong> flow is off because a connection is missing.</p>
+          <p>Fix the connections first, then turn the flow on from the readiness checklist.</p>
+        </div>
+      </details>
+
+      <details class="faq" id="flow-owner-rights">
+        <summary class="faq__question"><span class="faq__tag">Error</span> <q>You need owner or co-owner rights on this flow to turn this flow on.</q></summary>
+        <div class="faq__answer">
+          <p>Your account cannot change the flow's state. The user who imported the solution owns its flows and connection references.</p>
+          <p>Ask the person who installed the solution, or a System Administrator, to turn it on in Power Automate.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===================== TRANSCRIPTS AND RUNTIME ANALYSIS ===================== -->
+  <section class="section section--alt faq-group" aria-labelledby="faq-transcripts-h">
+    <div class="wrap wrap--narrow">
+      <h2 class="section__title" id="faq-transcripts-h">Transcripts and runtime analysis</h2>
+
+      <details class="faq" id="transcript-recording-off">
+        <summary class="faq__question"><span class="faq__tag">Error</span> <q>Conversation transcript recording is turned off for this environment</q></summary>
+        <div class="faq__answer">
+          <p>There are no transcripts to analyze.</p>
+          <p>Turn on transcript recording in the agent environment. See <a href="install.html#configure-environments">Configure the environments</a> in the installation guide. Recording is not retroactive: only conversations after you turn it on are saved.</p>
+        </div>
+      </details>
+
+      <details class="faq" id="older-conversations">
+        <summary class="faq__question">I just turned on transcripts. How far back can a review look?</summary>
+        <div class="faq__answer">
+          <p>Only to when recording was turned on. Transcript recording is not retroactive, so only conversations after it was turned on are recorded. This is why you turn it on before the review period starts.</p>
+          <p id="transcript-retention">Transcripts are also kept for 30 days by default, unless an admin changes the retention period. Run your first review while the conversations you care about are still there.</p>
+          <p class="learn-more">
+            Learn more:
+            <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/analytics-transcripts-powerapps">Download conversation transcripts in Power Apps</a>
+          </p>
+        </div>
+      </details>
+
+      <details class="faq" id="no-transcript-records">
+        <summary class="faq__question"><span class="faq__tag">Error</span> <q>No transcript records in this range</q></summary>
+        <div class="faq__answer">
+          <p>Nothing was recorded in the dates you chose.</p>
+          <p>Widen the date range. Recording only captures conversations after it was turned on.</p>
+        </div>
+      </details>
+
+      <details class="faq" id="transcript-viewing-blocked">
+        <summary class="faq__question"><span class="faq__tag">Error</span> <q>Transcript viewing is blocked for this environment.</q></summary>
+        <div class="faq__answer">
+          <p>The analysis still runs, but individual conversations cannot be opened to confirm a finding.</p>
+          <p>Turn on <strong>Allow agent owners and editors to see session transcripts&hellip;</strong> for the environment. See <a href="install.html#configure-environments">Configure the environments</a> in the installation guide.</p>
+        </div>
+      </details>
+
+      <details class="faq" id="cannot-read-transcripts">
+        <summary class="faq__question"><span class="faq__tag">Error</span> <q>Couldn't read conversation transcripts just now.</q></summary>
+        <div class="faq__answer">
+          <p>Transcripts could not be read at that moment.</p>
+          <p>Try again, or run the review without runtime analysis. Check that the reviewer has the <strong>Bot Transcript Viewer</strong> role. See <a href="install.html#share">Share with reviewers</a> in the installation guide.</p>
+        </div>
+      </details>
+
+      <details class="faq" id="other-environment">
+        <summary class="faq__question">Can Agent Review Center review agents in another environment?</summary>
+        <div class="faq__answer">
+          <p>Configuration reviews can cover agents in other environments, but conversation transcripts are only analyzed in the environment Agent Review Center runs in. To include runtime analysis, install it in the same environment as the agent.</p>
+          <p>If you see <q>Conversation transcripts are analysed only in the environment this app runs in.</q>, this is why. The configuration review still runs.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===================== RUNNING REVIEWS AND READING RESULTS ===================== -->
+  <section class="section faq-group" aria-labelledby="faq-results-h">
+    <div class="wrap wrap--narrow">
+      <h2 class="section__title" id="faq-results-h">Running reviews and reading results</h2>
+
+      <details class="faq" id="no-active-agents">
+        <summary class="faq__question"><span class="faq__tag">Error</span> <q>No active agents in this environment.</q></summary>
+        <div class="faq__answer">
+          <p>There is nothing to review in the environment you selected.</p>
+          <p>Select the environment where the agent lives, and check that the agent exists and is active there.</p>
+        </div>
+      </details>
+
+      <details class="faq" id="file-too-large">
+        <summary class="faq__question"><span class="faq__tag">Error</span> <q>That file is larger than 16 MB. Upload a smaller artifact.</q></summary>
+        <div class="faq__answer">
+          <p>Uploads for declarative agent and skill reviews can be up to 16 MB. Remove files the review doesn&rsquo;t need, such as large binaries, and upload again. Accepted file types are <code>.zip</code>, <code>.md</code>, <code>.yaml</code>, <code>.yml</code>, and <code>.json</code>.</p>
+        </div>
+      </details>
+
+      <details class="faq" id="partial-score">
+        <summary class="faq__question"><span class="faq__tag">Error</span> <q>The AI stage did not run for this review</q>, and the score is partial</summary>
+        <div class="faq__answer">
+          <p>The AI-assisted checks did not run, so their weight was spread across the rest of the review.</p>
+          <p>Check connections, flows, and credits in the readiness checklist, then select <strong>Review again</strong>.</p>
+        </div>
+      </details>
+
+      <details class="faq" id="share-results">
+        <summary class="faq__question">How do I share results?</summary>
+        <div class="faq__answer">
+          <p>Select <strong>Share results</strong>, then <strong>Download PDF report</strong> or <strong>Download JSON report</strong>. The menu tells you whether the snapshot includes runtime analysis or design findings only. The reports are yours: sharing them outside your team is your decision.</p>
+        </div>
+      </details>
+
+      <details class="faq" id="prove-fixes">
+        <summary class="faq__question">How do I show that my fixes worked?</summary>
+        <div class="faq__answer">
+          <p>Select <strong>Review again</strong> after you make your fixes. Each run is kept as a snapshot, and <strong>View progress</strong> shows the score across all of them. For runtime analysis, choose a date range that covers conversations <strong>after</strong> your fix.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===================== UPDATES AND REMOVAL ===================== -->
+  <section class="section section--alt faq-group" aria-labelledby="faq-updates-h">
+    <div class="wrap wrap--narrow">
+      <h2 class="section__title" id="faq-updates-h">Updates and removal</h2>
+
+      <details class="faq" id="new-version">
+        <summary class="faq__question">How do I know when there is a new version?</summary>
+        <div class="faq__answer">
+          <p>The <a href="https://github.com/microsoft/AI-Solution-Review/releases/latest">latest GitHub release</a> provides the current version. Customer-visible changes are also listed in the <a href="https://github.com/microsoft/AI-Solution-Review/blob/main/CHANGELOG.md">changelog</a>. To be notified about releases, select <strong>Watch &gt; Custom &gt; Releases</strong> on the GitHub repository.</p>
+        </div>
+      </details>
+
+      <details class="faq" id="upgrade">
+        <summary class="faq__question">How do I upgrade?</summary>
+        <div class="faq__answer">
+          <p>Download the managed solution ZIP from the <a href="https://github.com/microsoft/AI-Solution-Review/releases/latest">latest release</a>. In Power Apps, select the environment where Agent Review Center is installed, then select <strong>Solutions &gt; Import solution</strong> and import the ZIP as an upgrade. Open Agent Review Center directly afterward. Your reviews and results stay in place. See <a href="install.html#upgrade">Upgrade to a new version</a>.</p>
+        </div>
+      </details>
+
+      <details class="faq" id="uninstall">
+        <summary class="faq__question">How do I remove it?</summary>
+        <div class="faq__answer">
+          <p>Delete the <strong>Agent Review Center</strong> solution in Power Apps. This also deletes every review and result, so download the reports you want to keep first. See <a href="install.html#uninstall">Uninstall</a>.</p>
+        </div>
+      </details>
+
+      <div class="callout faq__more">
+        <p>
+          Installing for the first time? Follow the <a href="install.html">installation guide</a>.
+          During an engagement, raise anything not covered here with your Microsoft contact, or
+          <a href="mailto:serenaxie@microsoft.com?subject=Agent%20Review%20Program%20question">contact the Agent Review Program team</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <p class="site-footer__brand">Copilot Quality Accelerator</p>
+    <nav class="site-footer__links" aria-label="Footer">
+      <ul>
+        <li><a href="./">Overview</a></li>
+        <li><a href="install.html">Installation guide</a></li>
+        <li><a href="faq.html" aria-current="page">Frequently asked questions</a></li>
+        <li><a href="mailto:serenaxie@microsoft.com?subject=Agent%20Review%20Program%20question">Contact the Agent Review Program team</a></li>
+        <li><a href="https://github.com/microsoft/AI-Solution-Review">GitHub repository</a></li>
+      </ul>
+    </nav>
+    <p class="site-footer__legal">
+      Trademarks — this project may contain trademarks or logos for projects, products, or services.
+      Authorized use of Microsoft trademarks or logos is subject to and must follow
+      <a href="https://www.microsoft.com/legal/intellectualproperty/trademarks/usage/general">Microsoft's Trademark &amp; Brand Guidelines</a>.
+    </p>
+  </div>
+</footer>
+
+<script src="main.js" defer></script>
+</body>
+</html>
