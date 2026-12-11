@@ -2018,3 +2018,17 @@ html:not(.js) .showcase__tabs { display: none; }
 @keyframes q8-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
 @media (prefers-reduced-motion: reduce) { .q8-node { animation: none; } .q8-svg { transition: none; } }
 .t-dl { margin: 1rem 0 0; }
+
+/* ---------- figure-8, WebGL scene ---------- */
+.q8-3d { position: relative; width: 100%; }
+.q8-3d canvas { display: block; width: 100% !important; height: 100% !important; }
+.q8--3d .q8-svg { display: none; }
+.q8-3d__labels { position: absolute; inset: 0; pointer-events: none; }
+.q8-3d__label { position: absolute; left: 0; top: 0; width: 10rem; text-align: center; color: #fff; text-shadow: 0 1px 8px rgba(0,0,0,.9); will-change: transform; }
+.q8-3d__label b { display: block; font: 600 1rem/1.2 var(--font-display); }
+.q8-3d__label span { display: block; margin-top: .2rem; font-size: .78rem; line-height: 1.25; color: #d5deea; }
+.q8-3d__label--core { width: 11rem; }
+.q8-3d__label--core b { font-size: 1.45rem; }
+.q8-3d { -webkit-mask-image: radial-gradient(ellipse 58% 62% at 50% 50%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 58% 62% at 50% 50%, #000 62%, transparent 100%); }
+.q8-3d__labels { -webkit-mask-image: none; }
+.q8-3d canvas { mix-blend-mode: screen; }
