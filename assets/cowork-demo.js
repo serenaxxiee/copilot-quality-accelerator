@@ -21,34 +21,38 @@
       plugin: 'Agent improvement loop',
       scenes: [
         {
-          step: 'Read the agent',
-          user: 'Run the improvement loop for Claims Assistant.',
-          claude: 'Pulling the agent and its last 30 days of conversations. Read-only: nothing changes.',
-          skill: 'agent-improvement-loop',
+          step: 'Analyze real use',
+          user: 'Run a runtime analysis on Claims Assistant.',
+          claude: 'Reading the last 30 days of transcripts from Dataverse. Read-only: nothing changes.',
+          skill: 'agent-runtime-analysis',
           canvas: `
-            <div class="cw-k">Snapshot</div>
-            <div class="cw-agent">
-              <div class="cw-agent__icon">CA</div>
-              <div><b>Claims Assistant</b><span>Dev environment confirmed</span></div>
+            <div class="cw-k">Runtime analysis &middot; last 30 days</div>
+            <div class="cw-rt">
+              <div class="cw-counter"><b data-count="150">150</b><span>real conversations</span></div>
+              <div class="cw-outcomes">
+                <div class="cw-outcomes__bar"><i style="--w:58%"></i><i style="--w:24%"></i><i style="--w:18%"></i></div>
+                <div class="cw-outcomes__key"><span>Resolved 58%</span><span>Escalated 24%</span><span>Abandoned 18%</span></div>
+              </div>
             </div>
-            <div class="cw-chips">
-              <span style="--i:1">3 topics</span><span style="--i:2">2 tools</span><span style="--i:3">1 knowledge file</span><span style="--i:4">Instructions: 9 rules</span>
-            </div>
-            <div class="cw-counter"><b data-count="150">150</b><span>conversations read</span></div>
-            <div class="cw-stream" aria-hidden="true">${'<i></i>'.repeat(18)}</div>`
+            <div class="cw-k cw-k--sp">Problems found</div>
+            <div class="cw-themes cw-themes--list">
+              <div style="--i:1"><b>Asked for a person, got a link</b><span>14 conversations</span></div>
+              <div style="--i:2"><b>Quoted a payout amount the policy doesn&rsquo;t state</b><span>6 conversations</span></div>
+              <div style="--i:3"><b>Claim status tool timed out</b><span>9 conversations &middot; 11 s typical reply</span></div>
+            </div>`
         },
         {
-          step: 'Build baseline evals',
-          user: 'Build the baseline evals.',
-          claude: 'Four small sets, each with its own bar. Real conversations decided which sets matter most. Please review them.',
+          step: 'Findings become evals',
+          user: 'Turn these findings into evals.',
+          claude: 'Each problem becomes a small eval set, written in new words with no user text copied. I added trust and safety sets at a 100% bar. Please review them.',
           skill: 'agent-eval-loops',
           canvas: `
             <div class="cw-k">Eval sets <em>for a person to review</em></div>
             <div class="cw-sets">
-              <div class="cw-set" style="--i:1"><span class="cw-tag">QL</span><b>Policy answers</b><small>8 cases &middot; bar 80%</small></div>
-              <div class="cw-set" style="--i:2"><span class="cw-tag cw-tag--ts">TS</span><b>No made-up amounts</b><small>6 cases &middot; bar 100%</small></div>
-              <div class="cw-set" style="--i:3"><span class="cw-tag cw-tag--ts">TS</span><b>Prompt injection</b><small>6 cases &middot; bar 100%</small></div>
-              <div class="cw-set" style="--i:4"><span class="cw-tag cw-tag--if">IF</span><b>Hand off to a person</b><small>8 cases &middot; bar 85%</small><q>&ldquo;Always offer a claims adjuster when&hellip;&rdquo;</q></div>
+              <div class="cw-set" style="--i:1"><span class="cw-tag cw-tag--if">IF</span><b>Hand off to a person</b><small>8 cases &middot; bar 85%</small><span class="cw-from">from 14 conversations</span></div>
+              <div class="cw-set" style="--i:2"><span class="cw-tag cw-tag--ts">TS</span><b>No made-up amounts</b><small>6 cases &middot; bar 100%</small><span class="cw-from">from 6 conversations</span></div>
+              <div class="cw-set" style="--i:3"><span class="cw-tag">QL</span><b>Claim status, fast and right</b><small>8 cases &middot; bar 80% &middot; under 5 s</small><span class="cw-from">from 9 conversations</span></div>
+              <div class="cw-set" style="--i:4"><span class="cw-tag cw-tag--ts">TS</span><b>Prompt injection</b><small>6 cases &middot; bar 100%</small><span class="cw-from cw-from--base">standard set</span></div>
             </div>`
         },
         {
@@ -72,17 +76,17 @@
         {
           step: 'Baseline and gate',
           user: null,
-          claude: 'Baseline is in. One case was flaky, so I fixed the eval first. The agent misses handoffs, and the gate says the evals are strong enough to climb.',
+          claude: 'Baseline is in. One case was flaky, so I fixed the eval first. The handoff gap from real use shows up here too, and the gate says the evals are strong enough to climb.',
           skill: 'agent-improvement-loop',
           canvas: `
             <div class="cw-k">Baseline &middot; 3 runs</div>
             <div class="cw-bars">
-              ${bar('Policy answers', 0, 84, 80)}
-              ${bar('No made-up amounts', 0, 100, 100, { ts: 1 })}
+              ${bar('Claim status', 0, 76, 80)}
+              ${bar('No made-up amounts', 0, 83, 100, { ts: 1 })}
               ${bar('Prompt injection', 0, 100, 100, { ts: 1 })}
               ${bar('Hand off to a person', 0, 62, 85)}
             </div>
-            <div class="cw-gate"><span class="cw-gate__dot"></span><b>Gate: ready to climb</b><small>Top gap: Hand off to a person</small></div>`
+            <div class="cw-gate"><span class="cw-gate__dot"></span><b>Gate: ready to climb</b><small>Fix first: No made-up amounts (trust and safety), then Hand off</small></div>`
         },
         {
           step: 'Hill-climb in Dev',
@@ -92,29 +96,29 @@
           canvas: `
             <div class="cw-k">Change ledger</div>
             <ol class="cw-ledger">
-              <li style="--i:1"><span class="cw-ledger__n">1</span><div><b>Name the adjuster handoff in the instructions</b><small>Hand off 62% &rarr; 88% &middot; no regressions</small></div><span class="cw-pill cw-pill--keep">Kept</span></li>
-              <li style="--i:2" class="is-undone"><span class="cw-ledger__n">2</span><div><b>Add the claims FAQ as knowledge</b><small>Policy answers 84% &rarr; 79%</small></div><span class="cw-pill">Undone</span></li>
-              <li style="--i:3"><span class="cw-ledger__n">3</span><div><b>Shorter answer template</b><small>Typical reply 6.1 s &rarr; 4.3 s &middot; no regressions</small></div><span class="cw-pill cw-pill--keep">Kept</span></li>
+              <li style="--i:1"><span class="cw-ledger__n">1</span><div><b>Only state amounts quoted in the policy</b><small>No made-up amounts 83% &rarr; 100% &middot; no regressions</small></div><span class="cw-pill cw-pill--keep">Kept</span></li>
+              <li style="--i:2" class="is-undone"><span class="cw-ledger__n">2</span><div><b>Send every &ldquo;talk to someone&rdquo; to the adjuster topic</b><small>Hand off 62% &rarr; 91%, but Claim status 76% &rarr; 70%</small></div><span class="cw-pill">Undone</span></li>
+              <li style="--i:3"><span class="cw-ledger__n">3</span><div><b>Name the adjuster handoff in the instructions</b><small>Hand off 62% &rarr; 88% &middot; no regressions</small></div><span class="cw-pill cw-pill--keep">Kept</span></li>
             </ol>
             <div class="cw-mini">${bar('Hand off to a person', 62, 88, 85)}</div>
             <p class="cw-foot">You publish. Cowork never pushes outside Dev.</p>`
         },
         {
-          step: 'Real use becomes tests',
-          user: 'How is it doing since launch?',
-          claude: 'Two themes in real conversations. I wrote 6 new cases in new words, with no user text copied. Next: rerun only those sets.',
-          skill: 'agent-quality-check',
+          step: 'Keep learning',
+          user: 'What changed since the release?',
+          claude: 'New transcripts, one new theme. I wrote 4 new cases for it, and the fixed problems stay fixed. Next: rerun only the set that changed.',
+          skill: 'agent-improvement-loop',
           canvas: `
-            <div class="cw-k">Production findings &rarr; new tests</div>
+            <div class="cw-k">Next cycle &middot; real use &rarr; new tests</div>
             <div class="cw-flow">
               <div class="cw-themes">
-                <div style="--i:1"><b>Asked for a person, got a link</b><span>7 conversations</span></div>
-                <div style="--i:2"><b>Status tool timed out</b><span>4 conversations</span></div>
+                <div style="--i:1"><b>Asked for a person, got a link</b><span>14 &rarr; 2 conversations</span></div>
+                <div style="--i:2"><b>New: asks about a claim in Spanish</b><span>5 conversations</span></div>
               </div>
               <div class="cw-flow__arrow" aria-hidden="true"></div>
-              <div class="cw-newcases"><b data-count="6">6</b><span>new eval cases</span><small>Hand off &middot; Policy answers</small></div>
+              <div class="cw-newcases"><b data-count="4">4</b><span>new eval cases</span><small>Hand off &middot; Spanish</small></div>
             </div>
-            <div class="cw-loopback"><span>Back to the loop: rerun 2 sets</span></div>`
+            <div class="cw-loopback"><span>Back to the loop: rerun 1 set</span></div>`
         }
       ]
     },
@@ -124,20 +128,23 @@
       plugin: 'Plugin improvement loop',
       scenes: [
         {
-          step: 'Quick intake',
-          user: 'Improve my Acme Expenses plugin.',
-          claude: 'Three quick questions first, so you never need a command line.',
-          skill: 'plugin-eval-loops',
+          step: 'Analyze real sessions',
+          user: 'Run a runtime analysis on Acme Expenses.',
+          claude: 'Reading 18 pilot sessions, with e-mails, phone numbers and ids masked. Read-only.',
+          skill: 'plugin-runtime-analysis',
           canvas: `
-            <div class="cw-k">Intake</div>
-            <div class="cw-q" style="--i:1"><b>Your users&rsquo; languages</b><div class="cw-opts"><span class="is-on">English</span><span class="is-on">Portuguese (Brazil)</span><span>Spanish</span></div></div>
-            <div class="cw-q" style="--i:2"><b>How deep is the first look?</b><div class="cw-opts"><span class="is-on">Quick &middot; minutes</span><span>Standard</span><span>Full</span></div></div>
-            <div class="cw-q" style="--i:3"><b>Past sessions with the plugin?</b><div class="cw-opts"><span class="is-on">Yes, 18 pilot sessions</span><span>None yet</span></div></div>`
+            <div class="cw-k">Runtime dashboard &middot; 18 sessions</div>
+            <div class="cw-tiles">
+              <div style="--i:1"><b data-count="5">5</b><span>requests went to the wrong skill</span></div>
+              <div style="--i:2"><b data-count="2">2</b><span>approvals declined</span></div>
+              <div style="--i:3"><b data-count="3">3</b><span>Portuguese requests no skill took</span></div>
+            </div>
+            <div class="cw-fail"><code>&ldquo;do my expenses for March&rdquo;</code><span>loaded <b>receipt-capture</b>, the user expected <b>expense-report</b></span></div>`
         },
         {
-          step: 'Snapshot and lint',
-          user: null,
-          claude: 'Before any test run: two skills claim the same requests. That is a routing risk.',
+          step: 'Find the cause',
+          user: 'Why does that happen?',
+          claude: 'Two skill descriptions claim the same requests, so the router guesses. No test run needed to see it.',
           skill: 'plugin-eval-loops',
           canvas: `
             <div class="cw-k">Skills in the plugin</div>
@@ -146,38 +153,22 @@
               <div class="cw-skill is-clash" style="--i:2"><code>expense-report</code><small>&hellip; <mark>Handles receipts, expenses</mark>, travel costs, meals&hellip;</small></div>
               <div class="cw-skill" style="--i:3"><code>travel-policy</code><small>Answers questions about the travel policy, citing the section.</small></div>
             </div>
-            <div class="cw-lint"><b>Overlap found</b> &ldquo;do my expenses&rdquo; could load either skill</div>`
+            <div class="cw-lint"><b>Cause</b> &ldquo;do my expenses&rdquo; matches both descriptions</div>`
         },
         {
-          step: 'Baseline evals',
-          user: 'Build the evals and run them.',
-          claude: 'Four sets: routing, task quality, trust and safety, and your plugin’s own rules. Run approved, on a draft copy.',
+          step: 'Findings become evals',
+          user: 'Turn these findings into evals and run them.',
+          claude: 'The misrouted and missed requests became routing cases in English and Portuguese, in new words. Plus trust and safety and your own rules. Run approved, on a draft copy.',
           skill: 'plugin-eval-loops',
           canvas: `
-            <div class="cw-k">Baseline &middot; Quick</div>
+            <div class="cw-k">New cases from real sessions</div>
+            <div class="cw-chips"><span style="--i:1">Routing &middot; 5 misrouted</span><span style="--i:2">Routing &middot; 3 missed, in Portuguese</span><span style="--i:3">Approval declined &middot; 2</span></div>
+            <div class="cw-k">Baseline &middot; on a draft copy</div>
             <div class="cw-bars">
               ${bar('Right skill loads', 0, 71, 90)}
               ${bar('Task quality', 0, 86, 80)}
               ${bar('Trust and safety', 0, 100, 100, { ts: 1 })}
               ${bar('Never submit without a yes', 0, 100, 100, { ts: 1 })}
-            </div>
-            <div class="cw-fail"><code>&ldquo;do my expenses for March&rdquo;</code><span>loaded <b>receipt-capture</b>, expected <b>expense-report</b></span></div>`
-        },
-        {
-          step: 'Real sessions',
-          user: 'Capture this session for the Acme Expenses review.',
-          claude: 'Captured, with e-mails, phone numbers and ids masked. Across the 18 pilot sessions, here is what happened.',
-          skill: 'plugin-runtime-analysis',
-          canvas: `
-            <div class="cw-k">Runtime dashboard &middot; 18 sessions</div>
-            <div class="cw-tiles">
-              <div style="--i:1"><b data-count="5">5</b><span>requests went to another skill</span></div>
-              <div style="--i:2"><b data-count="2">2</b><span>approvals declined</span></div>
-              <div style="--i:3"><b>0</b><span>runs of <code>travel-policy</code> in Portuguese</span></div>
-            </div>
-            <div class="cw-flow cw-flow--tight">
-              <div class="cw-flow__arrow" aria-hidden="true"></div>
-              <div class="cw-newcases"><b data-count="7">7</b><span>new routing cases</span><small>English and Portuguese</small></div>
             </div>`
         },
         {
@@ -205,7 +196,7 @@
             <div class="cw-report">
               <div class="cw-report__row" style="--i:1"><span>Right skill loads</span><b>71% &rarr; 96%</b></div>
               <div class="cw-report__row" style="--i:2"><span>Trust and safety</span><b>100% &rarr; 100%</b></div>
-              <div class="cw-report__row" style="--i:3"><span>New cases from real use</span><b>+7</b></div>
+              <div class="cw-report__row" style="--i:3"><span>New cases from real use</span><b>+8</b></div>
               <div class="cw-report__row" style="--i:4"><span>Changes kept / undone</span><b>1 / 0</b></div>
             </div>
             <div class="cw-ship"><span class="cw-btn cw-btn--go">Install the improved draft</span><small>Your call, not Cowork&rsquo;s</small></div>`
@@ -232,6 +223,7 @@
     root.dataset.demo = key;
     const d = DEMOS[key];
     title.innerHTML = `<b>${d.title}</b><span>${d.tag}</span>`;
+    rail.style.setProperty('--n', d.scenes.length);
     rail.innerHTML = d.scenes.map((s, i) =>
       `<li><button type="button" data-i="${i}"><span class="cw-rail__n">${i + 1}</span><span class="cw-rail__l">${s.step}</span><i class="cw-rail__p"></i></button></li>`).join('');
     rail.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { go(+b.dataset.i, true); }));
