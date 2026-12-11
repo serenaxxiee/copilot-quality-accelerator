@@ -215,7 +215,7 @@
   const live = root.querySelector('.cw-live');
 
   let demoKey = 'agent', idx = 0, playing = !reduce, timer = null, typing = null, visible = false;
-  const SCENE_MS = 7200;
+  const VIEW_MS = 5200; // how long each result stays on screen
 
   function setDemo(key) {
     demoKey = key; idx = 0;
@@ -289,21 +289,31 @@
       b.classList.toggle('is-on', j === idx);
       b.setAttribute('aria-current', j === idx ? 'step' : 'false');
     });
-    root.style.setProperty('--cw-scene-ms', SCENE_MS + 'ms');
+    root.style.setProperty('--cw-scene-ms', VIEW_MS + 'ms');
+    rail.querySelectorAll('.is-run').forEach(b => b.classList.remove('is-run'));
     win.classList.toggle('is-playing', playing);
     live.textContent = `Step ${idx + 1} of ${d.scenes.length}: ${s.step}. ${s.user ? 'You: ' + s.user + ' ' : ''}Cowork: ${s.claude}`;
 
-    canvas.classList.remove('is-in'); void canvas.offsetWidth;
+    // The prompt comes first; the result appears on the right only after Cowork answers.
+    const myIdx = idx, myDemo = demoKey;
+    const stale = () => myIdx !== idx || myDemo !== demoKey;
+    canvas.classList.remove('is-in', 'is-working');
+    canvas.innerHTML = '';
+    if (s.user) await bubble('user', s.user);
+    if (stale()) return;
+    canvas.innerHTML = '<div class="cw-work" aria-hidden="true"><i></i><i></i><i></i><span>Working&hellip;</span></div>';
+    canvas.classList.add('is-working');
+    await bubble('claude', s.claude, s.skill);
+    if (stale()) return;
+    if (!reduce) await new Promise(r => { typing = setTimeout(r, 350); });
+    if (stale()) return;
+    canvas.classList.remove('is-working'); void canvas.offsetWidth;
     canvas.innerHTML = s.canvas;
     canvas.classList.add('is-in');
     countUp(canvas);
-
-    const myIdx = idx, myDemo = demoKey;
-    if (s.user) await bubble('user', s.user);
-    if (myIdx !== idx || myDemo !== demoKey) return;
-    await bubble('claude', s.claude, s.skill);
-    if (myIdx !== idx || myDemo !== demoKey) return;
-    if (playing && visible) timer = setTimeout(() => go(idx + 1), SCENE_MS - 2400);
+    const btn = rail.querySelector(`button[data-i="${idx}"]`);
+    if (btn) { btn.classList.remove('is-run'); void btn.offsetWidth; btn.classList.add('is-run'); }
+    if (playing && visible) timer = setTimeout(() => go(idx + 1), VIEW_MS);
   }
 
   tabs.forEach(t => t.addEventListener('click', () => setDemo(t.dataset.demo)));
