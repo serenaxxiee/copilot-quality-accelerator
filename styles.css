@@ -2017,3 +2017,4 @@ html:not(.js) .showcase__tabs { display: none; }
 .q8-node:nth-of-type(3n) { animation-delay: -4s; }
 @keyframes q8-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
 @media (prefers-reduced-motion: reduce) { .q8-node { animation: none; } .q8-svg { transition: none; } }
+.t-dl { margin: 1rem 0 0; }
