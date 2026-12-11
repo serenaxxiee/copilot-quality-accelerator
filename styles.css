@@ -1995,3 +1995,15 @@ html:not(.js) .showcase__tabs { display: none; }
 .t-card__title { font-size: 1.35rem; letter-spacing: -.015em; margin: 0 0 .5rem; }
 .t-card__more { margin-top: auto; padding-top: .5rem; }
 .t-live { color: var(--good); border-color: rgba(108,203,95,.45); background: rgba(108,203,95,.1); }
+.t-plugins { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-bottom: 3rem; }
+.t-plugin { display: flex; flex-direction: column; }
+.t-sub { margin: 1rem 0 .6rem; font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); }
+.t-skills { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+.t-skills li { display: grid; gap: .25rem; padding: .85rem 1rem; border: 1px solid var(--line); border-radius: 10px; background: rgba(0,0,0,.25); }
+.t-skills code { font: 600 .92rem/1.3 ui-monospace, SFMono-Regular, Consolas, monospace; color: var(--ink); }
+.t-skills span { color: var(--text-muted); font-size: .92rem; }
+.t-rule { margin: 1.1rem 0 0; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--text-muted); font-size: .9rem; margin-top: auto; }
+.t-plugin .t-skills { margin-bottom: 1.1rem; }
+.t-group { font-size: 1.25rem; margin: 0 0 1rem; }
+@media (max-width: 860px) { .t-plugins { grid-template-columns: minmax(0, 1fr); } }
+.t-skills code { background: none; padding: 0; }
