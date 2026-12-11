@@ -334,11 +334,4 @@
   wireInstallToggles();
   wirePrint();
   wireShowcase();
-  /* The figure-8 lights are SMIL animations; pause them for visitors who
-     ask for reduced motion. */
-  if (reduceMotion) {
-    Array.prototype.forEach.call(document.querySelectorAll(".q8-svg"), function (svg) {
-      if (svg.pauseAnimations) svg.pauseAnimations();
-    });
-  }
 })();
