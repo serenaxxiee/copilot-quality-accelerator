@@ -104,21 +104,22 @@
             <p class="cw-foot">You publish. Cowork never pushes outside Dev.</p>`
         },
         {
-          step: 'Keep learning',
-          user: 'What changed since the release?',
-          claude: 'New transcripts, one new theme. I wrote 4 new cases for it, and the fixed problems stay fixed. Next: rerun only the set that changed.',
-          skill: 'agent-improvement-loop',
+          step: 'Keep monitoring',
+          user: 'How is it doing since the release?',
+          claude: 'I analyzed the real conversations since the release and checked every earlier problem. Two are fixed, one still shows up, and there is one new pattern. I wrote new cases for both, so every future change has to pass them too.',
+          skill: 'agent-runtime-analysis',
           canvas: `
-            <div class="cw-k">Next cycle &middot; real use &rarr; new tests</div>
-            <div class="cw-flow">
-              <div class="cw-themes">
-                <div style="--i:1"><b>Asked for a person, got a link</b><span>14 &rarr; 2 conversations</span></div>
-                <div style="--i:2"><b>New: asks about a claim in Spanish</b><span>5 conversations</span></div>
-              </div>
-              <div class="cw-flow__arrow" aria-hidden="true"></div>
-              <div class="cw-newcases"><b data-count="4">4</b><span>new eval cases</span><small>Hand off &middot; Spanish</small></div>
+            <div class="cw-k">Since the release &middot; <b data-count="160">160</b> new conversations</div>
+            <div class="cw-watch">
+              <div class="cw-watch__row" style="--i:1"><span class="cw-watch__name">Quoted a payout amount the policy doesn&rsquo;t state</span><span class="cw-watch__n">6 &rarr; 0</span><span class="cw-pill cw-pill--keep">Fixed</span></div>
+              <div class="cw-watch__row" style="--i:2"><span class="cw-watch__name">Asked for a person, got a link</span><span class="cw-watch__n">14 &rarr; 1</span><span class="cw-pill cw-pill--keep">Fixed</span></div>
+              <div class="cw-watch__row is-still" style="--i:3"><span class="cw-watch__name">Claim status tool timed out</span><span class="cw-watch__n">9 &rarr; 8</span><span class="cw-pill cw-pill--still">Still showing</span></div>
+              <div class="cw-watch__row is-new" style="--i:4"><span class="cw-watch__name">Asks about a claim in Spanish</span><span class="cw-watch__n">new &middot; 5</span><span class="cw-pill cw-pill--new">New</span></div>
             </div>
-            <div class="cw-loopback"><span>Back to the loop: rerun 1 set</span></div>`
+            <div class="cw-next">
+              <div class="cw-next__cases"><b data-count="7">7</b><span>new eval cases<small>Claim status &middot; Spanish</small></span></div>
+              <div class="cw-loopback"><span>Monitoring continues on new real use</span></div>
+            </div>`
         }
       ]
     },

@@ -2275,3 +2275,18 @@ html:not(.js) .showcase__tabs { display: none; }
 .cw-win::after { content: "\275A\275A  Paused \00B7  click to play"; position: absolute; top: 52px; right: 14px; padding: .3rem .7rem; border-radius: 99px; font: 600 .75rem var(--font); letter-spacing: .02em; color: #fff; background: rgba(0,0,0,.65); border: 1px solid rgba(255,255,255,.18); backdrop-filter: blur(6px); opacity: 0; transition: opacity .25s; pointer-events: none; }
 .cw-win.is-paused::after { opacity: 1; }
 .cw-win.is-paused .cw-canvas *, .cw-win.is-paused .cw-canvas *::before, .cw-win.is-paused .cw-canvas *::after { animation-play-state: paused !important; }
+
+.cw-watch { display: grid; gap: .4rem; }
+.cw-watch__row { display: grid; grid-template-columns: 1fr auto auto; gap: .8rem; align-items: center; padding: .5rem .75rem; border-radius: 10px; background: rgba(255,255,255,.035); border: 1px solid rgba(255,255,255,.08); font-size: .84rem; }
+.cw-watch__n { font-variant-numeric: tabular-nums; color: var(--text-muted); font-size: .8rem; white-space: nowrap; }
+.cw-watch__row.is-still { border-color: rgba(198,232,90,.35); }
+.cw-watch__row.is-new { border-color: rgba(198,232,90,.35); border-style: dashed; }
+.cw-pill--still, .cw-pill--new { color: #dcf28c; border-color: rgba(198,232,90,.45); background: rgba(198,232,90,.08); }
+.cw-k b { color: #fff; font-weight: 600; }
+@media (max-width: 560px) { .cw-watch__row { grid-template-columns: 1fr auto; } .cw-watch__n { grid-row: 2; } }
+
+.cw-next { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: .9rem; }
+.cw-next__cases { display: flex; align-items: center; gap: .7rem; padding: .55rem .9rem; border-radius: 12px; background: rgba(198,232,90,.08); border: 1px solid rgba(198,232,90,.4); }
+.cw-next__cases b { font: 600 1.9rem/1 var(--font-display); color: #dcf28c; text-shadow: 0 0 16px rgba(198,232,90,.5); }
+.cw-next__cases span { font-size: .85rem; } .cw-next__cases small { display: block; font-size: .74rem; color: var(--text-muted); }
+.cw-next .cw-loopback { margin: 0; }

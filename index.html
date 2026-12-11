@@ -265,7 +265,7 @@
         <div class="cw-static">
           <div>
             <h3>Agent improvement loop</h3>
-            <ol><li>Run a runtime analysis on the agent's real transcripts, read-only.</li><li>Turn each problem found into a small eval set with its own bar, reviewed by a person.</li><li>Approve the estimate, then run the baseline in Dev.</li><li>Read the baseline and pass the gate before changing anything.</li><li>Hill-climb in Dev: one change at a time, kept only with no regressions.</li><li>Keep learning: new transcripts become new eval cases, then rerun.</li></ol>
+            <ol><li>Run a runtime analysis on the agent's real transcripts, read-only.</li><li>Turn each problem found into a small eval set with its own bar, reviewed by a person.</li><li>Approve the estimate, then run the baseline in Dev.</li><li>Read the baseline and pass the gate before changing anything.</li><li>Hill-climb in Dev: one change at a time, kept only with no regressions.</li><li>Keep monitoring real use: check whether earlier problems still show up, and turn new ones into eval cases.</li></ol>
           </div>
           <div>
             <h3>Plugin improvement loop</h3>
