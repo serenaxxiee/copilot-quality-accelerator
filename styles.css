@@ -1972,9 +1972,9 @@ html:not(.js) .showcase__tabs { display: none; }
 /* ---------- findings -> tests pipeline ---------- */
 .v-pipe { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; align-self: center; }
 .v-pipe li { position: relative; display: flex; flex-direction: column; align-items: center; gap: .55rem; text-align: center; }
-.v-pipe svg { position: relative; z-index: 1; width: 56px; height: 56px; padding: 15px; border-radius: 50%; color: #c4baff; background: radial-gradient(circle, rgba(157,140,247,.28), rgba(157,140,247,.08)); border: 1px solid rgba(157,140,247,.5); box-shadow: 0 0 22px rgba(157,140,247,.25); }
-.v-pipe li:not(:last-child)::before { content: ""; position: absolute; top: 27px; left: calc(50% + 30px); width: calc(100% - 60px + 1rem); height: 2px; background: linear-gradient(90deg, rgba(157,140,247,.6), rgba(157,140,247,.15)); }
-.v-pipe li:not(:last-child)::after { content: ""; position: absolute; top: 24px; left: calc(50% + 30px); width: 8px; height: 8px; border-radius: 50%; background: #fff; box-shadow: 0 0 10px 3px #b9adff; animation: v-run 2.4s linear infinite; }
+.v-pipe svg { position: relative; z-index: 1; width: 56px; height: 56px; padding: 15px; border-radius: 50%; color: #dcf28c; background: radial-gradient(circle, rgba(198,232,90,.28), rgba(198,232,90,.08)); border: 1px solid rgba(198,232,90,.5); box-shadow: 0 0 22px rgba(198,232,90,.25); }
+.v-pipe li:not(:last-child)::before { content: ""; position: absolute; top: 27px; left: calc(50% + 30px); width: calc(100% - 60px + 1rem); height: 2px; background: linear-gradient(90deg, rgba(198,232,90,.6), rgba(198,232,90,.15)); }
+.v-pipe li:not(:last-child)::after { content: ""; position: absolute; top: 24px; left: calc(50% + 30px); width: 8px; height: 8px; border-radius: 50%; background: #fff; box-shadow: 0 0 10px 3px #dcf28c; animation: v-run 2.4s linear infinite; }
 .v-pipe li:nth-child(2)::after { animation-delay: .8s; }
 .v-pipe li:nth-child(3)::after { animation-delay: 1.6s; }
 @keyframes v-run { 0% { left: calc(50% + 30px); opacity: 0; } 12%, 85% { opacity: 1; } 100% { left: calc(150% - 38px + 1rem); opacity: 0; } }
