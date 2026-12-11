@@ -1985,3 +1985,4 @@ html:not(.js) .showcase__tabs { display: none; }
 .x-tile { position: relative; overflow: hidden; }
 @media (max-width: 720px) { .v-pipe { grid-template-columns: 1fr 1fr; row-gap: 1.4rem; } .v-pipe li:nth-child(2)::before, .v-pipe li:nth-child(2)::after { display: none; } }
 @media (prefers-reduced-motion: reduce) { .v-pipe li::after { animation: none; display: none; } }
+.q-tile--full { grid-column: 1 / -1; }
