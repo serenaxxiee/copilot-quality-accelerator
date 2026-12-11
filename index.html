@@ -65,6 +65,7 @@
       <ul class="quick-nav__list">
         <li><a class="quick-nav__link" href="#two-loops">Keeping the evals current</a></li>
         <li><a class="quick-nav__link" href="#what-it-covers">Agents and plugins</a></li>
+        <li><a class="quick-nav__link" href="#in-cowork">What your team sees in Cowork</a></li>
         <li><a class="quick-nav__link" href="#how-it-runs">How the engagement runs</a></li>
         <li><a class="quick-nav__link" href="#leave-with">What you leave with</a></li>
         <li><a class="quick-nav__link" href="#what-you-need">What you need to bring</a></li>
@@ -234,6 +235,47 @@
     </div>
   </section>
 
+  <!-- ===================== IN COWORK ===================== -->
+  <section class="x-section" id="in-cowork" aria-labelledby="in-cowork-h">
+    <div class="wrap">
+      <div class="x-head">
+        <h2 class="x-title" id="in-cowork-h">What your team sees in Cowork</h2>
+        <p class="x-lede">Your team asks in plain words. Cowork reads, builds the evals, asks before it spends, and keeps only changes the evals prove.</p>
+      </div>
+      <div class="cw" data-demo="agent">
+        <div class="cw-bar-top">
+          <div class="cw-tabs" role="tablist" aria-label="Choose a walkthrough">
+            <button class="cw-tab" role="tab" type="button" data-demo="agent" aria-selected="true">Agent<span class="cw-tab__long"> improvement loop</span></button>
+            <button class="cw-tab" role="tab" type="button" data-demo="plugin" aria-selected="false">Plugin<span class="cw-tab__long"> improvement loop</span></button>
+          </div>
+          <button class="cw-play" type="button" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="cw-play__pause" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="cw-play__play" d="M4 2.5l9 5.5-9 5.5z"/></svg><span>Pause</span></button>
+        </div>
+        <div class="cw-stage">
+          <div class="cw-win">
+            <div class="cw-win__bar"><i></i><i></i><i></i><div class="cw-win__title"></div><span class="cw-win__app">Cowork</span></div>
+            <div class="cw-win__body">
+              <div class="cw-chat"><div class="cw-chat__log" aria-hidden="true"></div><div class="cw-chat__input" aria-hidden="true"><span>Ask Cowork&hellip;</span></div></div>
+              <div class="cw-canvas" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+        <ol class="cw-rail" aria-label="Steps"></ol>
+        <p class="cw-live visually-hidden" aria-live="polite"></p>
+        <p class="cw-note">Played on the synthetic examples that ship with each plugin. Numbers are examples, not customer results.</p>
+        <div class="cw-static">
+          <div>
+            <h3>Agent improvement loop</h3>
+            <ol><li>Read the agent and its recent conversations, read-only.</li><li>Build baseline evals: small sets, each with its own bar, reviewed by a person.</li><li>Approve the estimate, then run the baseline in Dev.</li><li>Read the baseline and pass the gate before changing anything.</li><li>Hill-climb in Dev: one change at a time, kept only with no regressions.</li><li>Turn problems in real conversations into new eval cases, then rerun.</li></ol>
+          </div>
+          <div>
+            <h3>Plugin improvement loop</h3>
+            <ol><li>Answer three intake questions: languages, depth, past sessions.</li><li>Snapshot and lint the skills, such as two skills claiming the same requests.</li><li>Build and run baseline evals: routing, task quality, trust and safety, your rules.</li><li>Capture real sessions and see where the plugin fails.</li><li>Hill-climb a draft copy, one validated change at a time.</li><li>Get the cycle report. You install the improved draft.</li></ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ===================== HOW IT RUNS ===================== -->
   <section class="x-section" id="how-it-runs" aria-labelledby="how-it-runs-h">
     <div class="wrap">
@@ -377,5 +419,6 @@
 <script src="main.js" defer></script>
 <script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js","three/addons/":"./assets/vendor/jsm/"}}</script>
 <script type="module" src="assets/q8-3d.js"></script>
+<script src="assets/cowork-demo.js" defer></script>
 </body>
 </html>
