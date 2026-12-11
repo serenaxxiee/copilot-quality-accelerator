@@ -215,7 +215,7 @@
   const live = root.querySelector('.cw-live');
 
   let demoKey = 'agent', idx = 0, playing = !reduce, timer = null, typing = null, visible = false;
-  const VIEW_MS = 5200; // how long each result stays on screen
+  const VIEW_MS = 9500; // how long each result stays on screen
 
   function setDemo(key) {
     demoKey = key; idx = 0;
@@ -235,7 +235,7 @@
     scope.querySelectorAll('[data-count]').forEach(el => {
       const to = +el.dataset.count, from = +(el.dataset.countFrom || 0);
       if (reduce) { el.textContent = to; return; }
-      const t0 = performance.now(), dur = 1400, delay = 500;
+      const t0 = performance.now(), dur = 2400, delay = 900;
       el.textContent = from;
       const step = now => {
         const t = Math.min(1, Math.max(0, (now - t0 - delay) / dur));
@@ -261,8 +261,8 @@
       const res = () => { el.classList.add('is-done'); done(); };
       if (kind === 'claude') {
         p.innerHTML = '<span class="cw-dots"><i></i><i></i><i></i></span>';
-        typing = setTimeout(() => type(p, text, 9, res), 650);
-      } else type(p, text, 22, res);
+        typing = setTimeout(() => type(p, text, 34, res), 1500);
+      } else type(p, text, 70, res);
     });
   }
 
@@ -305,7 +305,7 @@
     canvas.classList.add('is-working');
     await bubble('claude', s.claude, s.skill);
     if (stale()) return;
-    if (!reduce) await new Promise(r => { typing = setTimeout(r, 350); });
+    if (!reduce) await new Promise(r => { typing = setTimeout(r, 900); });
     if (stale()) return;
     canvas.classList.remove('is-working'); void canvas.offsetWidth;
     canvas.innerHTML = s.canvas;
@@ -322,12 +322,17 @@
     const next = demoKey === 'agent' ? 'plugin' : 'agent';
     setDemo(next); root.querySelector(`.cw-tab[data-demo="${next}"]`).focus();
   });
+  // Clicking anywhere on the animation pauses or resumes it.
+  win.addEventListener('click', () => playBtn.click());
+  win.setAttribute('title', 'Click to pause or play');
   playBtn.addEventListener('click', () => {
     playing = !playing;
     playBtn.setAttribute('aria-pressed', String(!playing));
     playBtn.querySelector('span').textContent = playing ? 'Pause' : 'Play';
     win.classList.toggle('is-playing', playing);
-    if (playing) go(idx + 1); else clearTimeout(timer);
+    win.classList.toggle('is-paused', !playing);
+    clearTimeout(timer);
+    if (playing) timer = setTimeout(() => go(idx + 1), 1200);
   });
   if (!playing) { playBtn.setAttribute('aria-pressed', 'true'); playBtn.querySelector('span').textContent = 'Play'; }
 

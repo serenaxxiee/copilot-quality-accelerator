@@ -2259,3 +2259,19 @@ html:not(.js) .showcase__tabs { display: none; }
 .cw-work span { font-size: .78rem; color: #8d9098; }
 @keyframes cw-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
 .cw-set .cw-from { display: table; }
+
+/* slower pacing + click to pause */
+.cw-canvas.is-in > * { animation-duration: .8s; }
+.cw-canvas.is-in > *:nth-child(2) { animation-delay: .35s; } .cw-canvas.is-in > *:nth-child(3) { animation-delay: .7s; } .cw-canvas.is-in > *:nth-child(4) { animation-delay: 1.05s; } .cw-canvas.is-in > *:nth-child(5) { animation-delay: 1.4s; }
+.cw-canvas [style*="--i"] { animation-duration: .7s; animation-delay: calc(var(--i) * .55s + .5s); }
+.cw-canvas.is-in .cw-bar__fill { animation-duration: 2.2s; animation-delay: .9s; }
+.cw-canvas.is-in .cw-cursor { animation-duration: 3.6s; animation-delay: 1s; }
+.cw-canvas.is-in .cw-approve .cw-btn--go { animation-delay: 4s; }
+.cw-canvas.is-in .cw-approve__ok { animation-delay: 4.4s; }
+.cw-canvas.is-in .cw-diff__add { animation-duration: 2s; animation-delay: 1.4s; }
+.cw-canvas.is-in .cw-outcomes__bar i { animation-duration: 1.6s; animation-delay: .9s; }
+.cw-msg { animation-duration: .7s; }
+.cw-win { cursor: pointer; }
+.cw-win::after { content: "\275A\275A  Paused \00B7  click to play"; position: absolute; top: 52px; right: 14px; padding: .3rem .7rem; border-radius: 99px; font: 600 .75rem var(--font); letter-spacing: .02em; color: #fff; background: rgba(0,0,0,.65); border: 1px solid rgba(255,255,255,.18); backdrop-filter: blur(6px); opacity: 0; transition: opacity .25s; pointer-events: none; }
+.cw-win.is-paused::after { opacity: 1; }
+.cw-win.is-paused .cw-canvas *, .cw-win.is-paused .cw-canvas *::before, .cw-win.is-paused .cw-canvas *::after { animation-play-state: paused !important; }
