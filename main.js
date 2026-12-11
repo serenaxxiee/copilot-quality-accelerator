@@ -336,6 +336,23 @@
   wireShowcase();
   /* The figure-8 lights are SMIL animations; pause them for visitors who
      ask for reduced motion. */
+
+  /* Gentle 3D parallax on the figure-8: the tilt follows the pointer. */
+  if (!reduceMotion) {
+    Array.prototype.forEach.call(document.querySelectorAll(".q8"), function (box) {
+      var svg = box.querySelector(".q8-svg");
+      if (!svg) return;
+      box.addEventListener("pointermove", function (e) {
+        var r = box.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        svg.style.setProperty("--q8-ry", (x * 10).toFixed(2) + "deg");
+        svg.style.setProperty("--q8-rx", (18 - y * 8).toFixed(2) + "deg");
+      });
+      box.addEventListener("pointerleave", function () {
+        svg.style.removeProperty("--q8-ry"); svg.style.removeProperty("--q8-rx");
+      });
+    });
+  }
   if (reduceMotion) {
     Array.prototype.forEach.call(document.querySelectorAll(".q8-svg"), function (svg) {
       if (svg.pauseAnimations) svg.pauseAnimations();
