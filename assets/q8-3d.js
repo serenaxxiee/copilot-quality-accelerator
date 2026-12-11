@@ -34,7 +34,7 @@ function start(host) {
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(30, 2, 0.1, 100);
-  const camBase = new THREE.Vector3(0, 6.9, 10.6);
+  const camBase = new THREE.Vector3(0, 8.9, 8.6);
   const look = new THREE.Vector3(0, -0.2, 0.25);
 
   scene.add(new THREE.HemisphereLight(0x9fc8ff, 0x0b0d12, 0.35));
