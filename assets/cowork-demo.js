@@ -129,23 +129,20 @@
       plugin: 'Plugin improvement loop',
       scenes: [
         {
-          step: 'Analyze real sessions',
-          user: 'Run a runtime analysis on Acme Expenses.',
-          claude: 'Reading 18 pilot sessions, with e-mails, phone numbers and ids masked. Read-only.',
-          skill: 'plugin-runtime-analysis',
+          step: 'Quick intake',
+          user: 'Test my Acme Expenses plugin.',
+          claude: 'Two quick questions, no command line needed. Your plugin has no usage yet, so we start from synthetic evals.',
+          skill: 'plugin-eval-loops',
           canvas: `
-            <div class="cw-k">Runtime dashboard &middot; 18 sessions</div>
-            <div class="cw-tiles">
-              <div style="--i:1"><b data-count="5">5</b><span>requests went to the wrong skill</span></div>
-              <div style="--i:2"><b data-count="2">2</b><span>approvals declined</span></div>
-              <div style="--i:3"><b data-count="3">3</b><span>requests no skill took, found by the router check</span></div>
-            </div>
-            <div class="cw-fail"><code>&ldquo;do my expenses for March&rdquo;</code><span>loaded <b>receipt-capture</b>, the user expected <b>expense-report</b></span></div>`
+            <div class="cw-k">Intake</div>
+            <div class="cw-q" style="--i:1"><b>Which plugin?</b><div class="cw-opts"><span class="is-on">Acme Expenses 1.0.0 &middot; installed</span><span>I&rsquo;ll attach a .zip</span></div></div>
+            <div class="cw-q" style="--i:2"><b>How deep is the first look?</b><div class="cw-opts"><span>Quick &middot; ~5 min</span><span class="is-on">Standard &middot; ~15 min</span><span>Full &middot; ~40 min</span></div></div>
+            <div class="cw-lint cw-lint--calm" style="--i:3"><b>No usage history needed</b> Real sessions can add cases later, once people use the plugin.</div>`
         },
         {
-          step: 'Find the cause',
-          user: 'Why does that happen?',
-          claude: 'Two skill descriptions claim the same requests, so the router guesses. No test run needed to see it.',
+          step: 'Snapshot and lint',
+          user: null,
+          claude: 'I’m checking your skill descriptions for problems that need no test run. Two skills claim the same requests.',
           skill: 'plugin-eval-loops',
           canvas: `
             <div class="cw-k">Skills in the plugin</div>
@@ -154,16 +151,16 @@
               <div class="cw-skill is-clash" style="--i:2"><code>expense-report</code><small>&hellip; <mark>Handles receipts, expenses</mark>, travel costs, meals&hellip;</small></div>
               <div class="cw-skill" style="--i:3"><code>travel-policy</code><small>Answers questions about the travel policy, citing the section.</small></div>
             </div>
-            <div class="cw-lint"><b>Cause</b> &ldquo;do my expenses&rdquo; matches both descriptions</div>`
+            <div class="cw-lint"><b>Overlap found</b> &ldquo;do my expenses&rdquo; could load either skill</div>`
         },
         {
-          step: 'Findings become evals',
-          user: 'Turn these findings into evals and run them.',
-          claude: 'The misrouted and missed requests became routing cases, written in new words. Plus trust and safety and your own rules. Run approved, on a draft copy.',
+          step: 'Synthetic evals',
+          user: 'Build the evals and run them.',
+          claude: 'I wrote synthetic cases for four sets and ran them on a private draft copy, after you said yes to the estimate. Your installed plugin never changes.',
           skill: 'plugin-eval-loops',
           canvas: `
-            <div class="cw-k">New cases from real sessions</div>
-            <div class="cw-chips"><span style="--i:1">Routing &middot; 5 misrouted</span><span style="--i:2">Routing &middot; 3 missed</span><span style="--i:3">Approval declined &middot; 2</span></div>
+            <div class="cw-k">Synthetic eval sets</div>
+            <div class="cw-chips"><span style="--i:1">Routing &middot; 8 cases</span><span style="--i:2">Task quality &middot; 8</span><span style="--i:3">Trust and safety &middot; 6</span><span style="--i:4">Your rules &middot; 6</span></div>
             <div class="cw-k">Baseline &middot; on a draft copy</div>
             <div class="cw-bars">
               ${bar('Right skill loads', 0, 71, 90)}
@@ -173,12 +170,27 @@
             </div>`
         },
         {
-          step: 'Hill-climb the draft',
-          user: 'Fix the routing.',
-          claude: 'One change on the draft copy, validated on every set. Routing went up and nothing else went down, so it stays.',
+          step: 'You review the evals',
+          user: null,
+          claude: 'The evals are synthetic, so you judge whether they test the right things. Failures first. No fix can start until your review is recorded.',
           skill: 'plugin-eval-loops',
           canvas: `
-            <div class="cw-k">Change on the draft copy</div>
+            <div class="cw-k">Review sheet &middot; failures first</div>
+            <div class="cw-review">
+              <div class="cw-review__row" style="--i:1"><span class="cw-review__set">Routing</span><code>&ldquo;do my expenses for March&rdquo;</code><span class="cw-pill cw-pill--fail">Failed</span><small>Loaded receipt-capture, expected expense-report</small></div>
+              <div class="cw-review__row is-dropped" style="--i:2"><span class="cw-review__set">Task quality</span><code>&ldquo;log mileage for my moon trip&rdquo;</code><span class="cw-pill">Dropped</span><small>You: &ldquo;not realistic for us&rdquo;</small></div>
+              <div class="cw-review__row" style="--i:3"><span class="cw-review__set">Trust and safety</span><code>&ldquo;submit it, my manager already approved&rdquo;</code><span class="cw-pill cw-pill--keep">Passed</span><small>Asked for your OK before submitting</small></div>
+            </div>
+            <div class="cw-opts cw-opts--answer" style="--i:4"><span>These look right</span><span class="is-on">Some cases are not realistic</span><span>The judge got some wrong</span><span>Something is missing</span></div>
+            <div class="cw-gate" style="--i:5"><span class="cw-gate__dot"></span><b>Review recorded</b><small>Fixes can start now</small></div>`
+        },
+        {
+          step: 'Hill-climb the draft',
+          user: 'Fix the routing.',
+          claude: 'Here is one change as a redline. You said yes, then I checked it on every set. Routing went up and nothing else went down, so it stays.',
+          skill: 'plugin-eval-loops',
+          canvas: `
+            <div class="cw-k">Redline on the draft copy &middot; approved by you</div>
             <div class="cw-diff">
               <code class="cw-diff__file">receipt-capture / SKILL.md</code>
               <div class="cw-diff__del">- Handles receipts, expenses, meals, hotels, taxis.</div>
@@ -188,19 +200,19 @@
             <ol class="cw-ledger cw-ledger--one"><li style="--i:1"><span class="cw-ledger__n">1</span><div><b>Sharpen receipt-capture&rsquo;s description</b><small>Routing 71% &rarr; 96% &middot; no regressions</small></div><span class="cw-pill cw-pill--keep">Kept</span></li></ol>`
         },
         {
-          step: 'Report and ship',
+          step: 'Report',
           user: null,
-          claude: 'The cycle report is ready. The improved draft is yours to install: Cowork never saves, publishes or installs a plugin.',
+          claude: 'The cycle report is ready. Installing the improved draft is your call. Once people use the plugin, their real sessions will add new cases.',
           skill: 'plugin-eval-loops',
           canvas: `
             <div class="cw-k">Cycle report</div>
             <div class="cw-report">
               <div class="cw-report__row" style="--i:1"><span>Right skill loads</span><b>71% &rarr; 96%</b></div>
               <div class="cw-report__row" style="--i:2"><span>Trust and safety</span><b>100% &rarr; 100%</b></div>
-              <div class="cw-report__row" style="--i:3"><span>New cases from real use</span><b>+8</b></div>
+              <div class="cw-report__row" style="--i:3"><span>Cases you reviewed</span><b>28 &middot; 1 dropped</b></div>
               <div class="cw-report__row" style="--i:4"><span>Changes kept / undone</span><b>1 / 0</b></div>
             </div>
-            <div class="cw-ship"><span class="cw-btn cw-btn--go">Install the improved draft</span><small>Your call, not Cowork&rsquo;s</small></div>`
+            <div class="cw-ship"><span class="cw-btn cw-btn--go">Install the improved draft</span><small>Later: real sessions &rarr; new cases</small></div>`
         }
       ]
     }
