@@ -67,7 +67,6 @@
         <li><a class="quick-nav__link" href="#what-it-covers">Agents and plugins</a></li>
         <li><a class="quick-nav__link" href="#how-it-runs">How the engagement runs</a></li>
         <li><a class="quick-nav__link" href="#leave-with">What you leave with</a></li>
-        <li><a class="quick-nav__link" href="#tools">Inside Agent Review Center</a></li>
         <li><a class="quick-nav__link" href="#what-you-need">What you need to bring</a></li>
         <li><a class="quick-nav__link" href="#nominate">Nominate an agent or plugin</a></li>
         <li><a class="quick-nav__link" href="#install">Install Agent Review Center</a></li>
@@ -194,7 +193,7 @@
           <h3 class="x-card__title">Copilot Studio agents</h3>
           <p>Plus declarative agents and skills uploaded as files. We start from a scored baseline of how the agent is built and how it behaves in real conversations.</p>
           <dl class="x-defs">
-            <div><dt>Baseline</dt><dd><b>Agent Review Center</b>, a Power Platform app you install and keep, scores the agent and lists findings with evidence and fixes. <a href="#tools">See it</a></dd></div>
+            <div><dt>Baseline</dt><dd><b>Agent Review Center</b>, a Power Platform app you install and keep, scores the agent and lists findings with evidence and fixes.</dd></div>
             <div><dt>Loops</dt><dd>The <b>agent improvement loop</b> Cowork plugin builds the evals, turns real conversations into tests, and runs the hill-climb. Read-only and Dev-only until a person approves.</dd></div>
           </dl>
         </article>
@@ -262,42 +261,6 @@
           <li><h3>A before-and-after</h3><p>Your scores against the baseline you started from.</p></li>
         </ul>
       </div>
-    </div>
-  </section>
-
-  <!-- ===================== TOOLS ===================== -->
-  <section class="x-section" id="tools" aria-labelledby="tools-h">
-    <div class="wrap">
-      <div class="x-head">
-        <h2 class="x-title" id="tools-h">Inside Agent Review Center</h2>
-        <p class="x-lede">The baseline for Copilot Studio agents: how the agent is built, and how it behaves in real conversations.</p>
-      </div>
-
-      <div class="showcase">
-        <ul class="showcase__tabs" role="tablist" aria-label="Views in Agent Review Center">
-          <li role="presentation"><a class="showcase__tab" role="tab" id="tab-findings" href="#shot-findings" aria-controls="shot-findings" aria-selected="true">Findings</a></li>
-          <li role="presentation"><a class="showcase__tab" role="tab" id="tab-runtime" href="#shot-runtime" aria-controls="shot-runtime">Runtime errors</a></li>
-          <li role="presentation"><a class="showcase__tab" role="tab" id="tab-knowledge" href="#shot-knowledge" aria-controls="shot-knowledge">Knowledge</a></li>
-          <li role="presentation"><a class="showcase__tab" role="tab" id="tab-progress" href="#shot-progress" aria-controls="shot-progress">Progress</a></li>
-        </ul>
-        <figure class="showcase__panel" id="shot-findings" role="tabpanel" aria-labelledby="tab-findings">
-          <figcaption class="showcase__copy"><strong>Findings you can act on</strong><span>Each finding shows the evidence, why it matters, how to fix it, and references.</span></figcaption>
-          <div class="x-stage"><div class="x-shot"><picture><source media="(max-width: 720px)" srcset="assets/crop-finding-mobile.png" width="1252" height="616"><img src="assets/crop-finding.png" alt="A finding called Contradictory Skill Guidance expanded to show what the rule checks, the exact wording found in the agent, why it matters, and a recommendation, from a review with 26 of 37 checks passed." width="2440" height="736" decoding="async"></picture><span class="x-spot" aria-hidden="true"></span></div></div>
-        </figure>
-        <figure class="showcase__panel" id="shot-runtime" role="tabpanel" aria-labelledby="tab-runtime">
-          <figcaption class="showcase__copy"><strong>Errors from real conversations</strong><span>Errors, tool calls, and knowledge searches from your own transcripts.</span></figcaption>
-          <div class="x-stage"><div class="x-shot"><img src="assets/crop-runtime.png" alt="Runtime error analysis showing 151 conversations analyzed, 12 with errors, 237 tool calls, and 65 knowledge searches, above a list of failing connectors ranked by occurrence." width="2468" height="768" loading="lazy" decoding="async"></div></div>
-        </figure>
-        <figure class="showcase__panel" id="shot-knowledge" role="tabpanel" aria-labelledby="tab-knowledge">
-          <figcaption class="showcase__copy"><strong>Knowledge your agent never uses</strong><span>In this sample review, 348 of 357 configured sources were never cited.</span></figcaption>
-          <div class="x-stage"><div class="x-shot"><img src="assets/crop-knowledge.png" alt="Knowledge usage showing 357 sources configured, 5 confirmed used, 348 never used, and 65 knowledge searches." width="2468" height="348" loading="lazy" decoding="async"></div></div>
-        </figure>
-        <figure class="showcase__panel" id="shot-progress" role="tabpanel" aria-labelledby="tab-progress">
-          <figcaption class="showcase__copy"><strong>Progress against your baseline</strong><span>Each re-run is scored against your first review.</span></figcaption>
-          <div class="x-stage"><div class="x-shot"><img src="assets/crop-progress.png" alt="A score progress chart tracking one agent across three reviews, rising to 95 out of 100, up 11 points since the first review." width="1972" height="740" loading="lazy" decoding="async"></div></div>
-        </figure>
-      </div>
-      <p class="x-note">Real screens from a sample review on demo agents. No customer data.</p>
     </div>
   </section>
 
