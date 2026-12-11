@@ -1,4 +1,4 @@
-# Copilot Optimization Accelerator (draft site)
+# Continuous Improvement Loops (draft site)
 
 Continuous improvement for agents and plugins, set up with you, run by you.
 
