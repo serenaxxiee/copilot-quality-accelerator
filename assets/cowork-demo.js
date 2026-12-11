@@ -138,7 +138,7 @@
             <div class="cw-tiles">
               <div style="--i:1"><b data-count="5">5</b><span>requests went to the wrong skill</span></div>
               <div style="--i:2"><b data-count="2">2</b><span>approvals declined</span></div>
-              <div style="--i:3"><b data-count="3">3</b><span>Portuguese requests no skill took</span></div>
+              <div style="--i:3"><b data-count="3">3</b><span>requests no skill took, found by the router check</span></div>
             </div>
             <div class="cw-fail"><code>&ldquo;do my expenses for March&rdquo;</code><span>loaded <b>receipt-capture</b>, the user expected <b>expense-report</b></span></div>`
         },
@@ -159,11 +159,11 @@
         {
           step: 'Findings become evals',
           user: 'Turn these findings into evals and run them.',
-          claude: 'The misrouted and missed requests became routing cases in English and Portuguese, in new words. Plus trust and safety and your own rules. Run approved, on a draft copy.',
+          claude: 'The misrouted and missed requests became routing cases, written in new words. Plus trust and safety and your own rules. Run approved, on a draft copy.',
           skill: 'plugin-eval-loops',
           canvas: `
             <div class="cw-k">New cases from real sessions</div>
-            <div class="cw-chips"><span style="--i:1">Routing &middot; 5 misrouted</span><span style="--i:2">Routing &middot; 3 missed, in Portuguese</span><span style="--i:3">Approval declined &middot; 2</span></div>
+            <div class="cw-chips"><span style="--i:1">Routing &middot; 5 misrouted</span><span style="--i:2">Routing &middot; 3 missed</span><span style="--i:3">Approval declined &middot; 2</span></div>
             <div class="cw-k">Baseline &middot; on a draft copy</div>
             <div class="cw-bars">
               ${bar('Right skill loads', 0, 71, 90)}
